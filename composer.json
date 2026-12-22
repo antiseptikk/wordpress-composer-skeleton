@@ -13,10 +13,6 @@
     "repositories": [
         {
             "type": "composer",
-            "url": "https://wp-languages.github.io"
-        },
-        {
-            "type": "composer",
             "url": "https://wpackagist.org"
         }
     ],
@@ -44,11 +40,6 @@
             "public/content/mu-plugins/{$name}/": ["type:wordpress-muplugin"],
             "public/content/plugins/{$name}/": ["type:wordpress-plugin"],
             "public/content/themes/{$name}/": ["type:wordpress-theme"]
-        },
-        "dropin-paths": {
-            "public/content/languages/": ["vendor:koodimonni-language"],
-            "public/content/languages/plugins/": ["vendor:koodimonni-plugin-language"],
-            "public/content/languages/themes/": ["vendor:koodimonni-theme-language"]
         },
         "wordpress-install-dir": "public/wp"
     },
