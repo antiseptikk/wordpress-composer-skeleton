@@ -1,6 +1,6 @@
 ![wordpress-composer-skeleton](https://i.imgur.com/7RgYXQY.jpg)
 
-# [WPress composer-skeleton](https://github.com/agencearcange/wordpress-composer-skeleton)
+# [WPress composer-skeleton](https://github.com/antiseptikk/wordpress-composer-skeleton)
 
 [![Packagist](https://img.shields.io/packagist/v/agencearcange/wordpress-composer-skeleton.svg)](https://packagist.org/packages/agencearcange/wordpress-composer-skeleton)
 
@@ -10,7 +10,6 @@ Tested with :
 
 - Wordpress 6.9.* => 7.2.*
 - PHP 8.3 => 8.6
-- Wordpress single / multi website
 
 Specifications :
 
@@ -85,6 +84,12 @@ Edit the `.env` to set `WP_ENV`
 
 ```
 WP_ENV='production'
+```
+
+Scheduled tasks run on page visits by default. To use a system cron instead, set `DISABLE_WP_CRON='true'` in the `.env` and add a crontab entry:
+
+```
+*/5 * * * * php /path/to/project/public/wp/wp-cron.php > /dev/null 2>&1
 ```
 
 Send to your prod server via FTP or with your favorite deployment tool  :rocket:
