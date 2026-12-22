@@ -1,3 +1,9 @@
+# Deny PHP execution in uploads
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^content/uploads/.*\.(?:php\d*|phtml|phar)(?:/|$) - [F,NC]
+</IfModule>
+
 # BEGIN WordPress
 <IfModule mod_rewrite.c>
     RewriteEngine On

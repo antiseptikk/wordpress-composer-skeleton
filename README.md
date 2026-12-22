@@ -35,7 +35,7 @@ Commit the one generated in your own project, so that every environment installs
 
 ## Usage
 
-- Update environment variables in the `.env` file - [you can generate salts here](https://roots.io/salts.html)
+- Update environment variables in the `.env` file. `composer create-project` generates the salts for you, otherwise [generate them here](https://roots.io/salts.html)
 - Use `docker-compose up -d` or other mysql database.
 - Start your local server 
 
@@ -84,6 +84,20 @@ Edit the `.env` to set `WP_ENV`
 
 ```
 WP_ENV='production'
+```
+
+If your site is behind a reverse proxy or a load balancer, set its IPs or CIDR ranges, so that no other client can set `X-Forwarded-Proto`:
+
+```
+TRUSTED_PROXIES='10.0.0.0/8'
+```
+
+The `.htaccess` denies PHP execution in `public/content/uploads`. With nginx, add this before your PHP location:
+
+```
+location ~* ^/content/uploads/.*\.(?:php\d*|phtml|phar)(?:/|$) {
+    deny all;
+}
 ```
 
 Scheduled tasks run on page visits by default. To use a system cron instead, set `DISABLE_WP_CRON='true'` in the `.env` and add a crontab entry:

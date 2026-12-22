@@ -121,7 +121,13 @@ if (defined( 'WP_CLI') && WP_CLI && !isset($_SERVER['HTTP_HOST'])) {
  * See https://codex.wordpress.org/Function_Reference/is_ssl#Notes
  */
 if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
-    $_SERVER['HTTPS'] = 'on';
+    $is_trusted_proxy = require __DIR__ . '/trusted-proxy.php';
+
+    if (!env('TRUSTED_PROXIES') || $is_trusted_proxy($_SERVER['REMOTE_ADDR'] ?? '', env('TRUSTED_PROXIES'))) {
+        $_SERVER['HTTPS'] = 'on';
+    }
+
+    unset($is_trusted_proxy);
 }
 
 $env_config = __DIR__ . '/environments/' . WP_ENV . '.php';
