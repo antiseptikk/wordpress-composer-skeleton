@@ -17,7 +17,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['7.4', '8.5']
+        php: ['8.3', '8.4', '8.5', '8.6']
+        wordpress: ['^7.0']
+        include:
+          - php: '8.3'
+            wordpress: '^6.8'
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -25,7 +29,7 @@ jobs:
           php-version: ${{ matrix.php }}
           tools: composer:v2
       - run: composer validate
-      - run: composer install --prefer-dist --no-interaction
+      - run: composer update --prefer-dist --no-interaction --with 'roots/wordpress:${{ matrix.wordpress }}'
       - run: composer audit
       - name: Lint PHP
         run: find config public -path public/wp -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l

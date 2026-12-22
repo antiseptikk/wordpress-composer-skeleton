@@ -8,7 +8,8 @@ Simple, light and powerful WordPress skeleton for a WordPress site managed by co
 
 Tested with :
 
-- Wordpress 6.9.*
+- Wordpress 6.9.* => 7.2.*
+- PHP 8.3 => 8.6
 - Wordpress single / multi website
 
 Specifications :
