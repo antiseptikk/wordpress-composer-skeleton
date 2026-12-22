@@ -33,3 +33,24 @@ jobs:
       - run: composer audit
       - name: Lint PHP
         run: find config public -path public/wp -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  create-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          tools: composer:v2
+      - name: Create a project from this checkout
+        run: |
+          composer create-project agencearcange/wordpress-composer-skeleton "$RUNNER_TEMP/site" dev-ci \
+            --no-interaction --prefer-dist \
+            --repository='{"type":"path","url":"'"$GITHUB_WORKSPACE"'","options":{"symlink":false,"versions":{"agencearcange/wordpress-composer-skeleton":"dev-ci"}}}'
+      - name: Check the generated project
+        working-directory: ${{ runner.temp }}/site
+        run: |
+          cmp .env.dist .env
+          test -f composer.lock
+          test -f public/wp/wp-load.php
+          test -f public/content/themes/twentytwentythree/style.css
