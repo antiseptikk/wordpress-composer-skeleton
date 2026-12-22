@@ -10,13 +10,11 @@
 # END WordPress
 
 # Deny access to readme.html
-<files readme.html> 
-    Order allow,deny 
-    Deny from all 
+<files readme.html>
+    Require all denied
 </files>
 
 # Deny access to xmlrpc.php
-<files xmlrpc.php> 
-    Order allow,deny 
-    Deny from all 
+<files xmlrpc.php>
+    Require all denied
 </files>

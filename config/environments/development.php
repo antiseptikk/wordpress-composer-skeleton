@@ -17,13 +17,9 @@ ini_set('display_errors', '1');
 Config::define('DISALLOW_FILE_MODS', false);
 
 // HACK for local dev
-if (($_SERVER['REMOTE_ADDR'] === '127.0.0.1' || $_SERVER['REMOTE_ADDR'] === '::1') && (!defined( 'WP_CLI') && isset($_SERVER['HTTP_HOST']))) {
-    $isSsl = filter_var(empty($_SERVER['HTTPS']) ? false : $_SERVER['HTTPS'], FILTER_VALIDATE_BOOLEAN);
-
-    if (parse_url($_SERVER['REQUEST_URI'])['path'] === "/wp/wp-admin/" || parse_url($_SERVER['REQUEST_URI'])['path'] === "/wp/wp-admin"  ) {
-        header('Location: ' . sprintf('%s://%s', $isSsl ? 'https' : 'http', $_SERVER['SERVER_NAME'] . "/wp/wp-admin/index.php"));
+if (in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true) && !defined('WP_CLI') && isset($_SERVER['HTTP_HOST'])) {
+    if (in_array(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), ['/wp/wp-admin/', '/wp/wp-admin'], true)) {
+        header('Location: /wp/wp-admin/index.php');
         exit();
     }
-
-    unset($isSsl);
 }
