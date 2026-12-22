@@ -8,7 +8,7 @@ Simple, light and powerful WordPress skeleton for a WordPress site managed by co
 
 Tested with :
 
-- Wordpress 4.5.* => 6.1.*
+- Wordpress 6.9.*
 - Wordpress single / multi website
 
 Specifications :
@@ -27,6 +27,11 @@ Use composer to create new project.
 ```
 composer create-project agencearcange/wordpress-composer-skeleton
 ```
+
+### Commit your `composer.lock`
+
+This skeleton does not ship a `composer.lock`, so every new project starts with the latest compatible versions.
+Commit the one generated in your own project, so that every environment installs the same versions.
 
 ## Usage
 
